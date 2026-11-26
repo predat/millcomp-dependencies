@@ -51,7 +51,21 @@
     # RUNPATH to the build machine's python/lib. They resolve Python's symbols in the process instead: the interpreter's,
     # or an executable's, since executables still link libpython (pxrTargets gives it to executables only). Windows'
     # python.exe loads python3X.dll, which the modules then share: nothing to do there.
-    'cmake:linux': ['-DPXR_PY_UNDEFINED_DYNAMIC_LOOKUP=ON'],
+    'cmake:linux': [
+        '-DPXR_PY_UNDEFINED_DYNAMIC_LOOKUP=ON',
+        # millComp's Storm viewport (V3D 4): USD's imaging (hd, hdSt, hdx, hgiGL, glf, usdImaging, usdImagingGL) on
+        # OpenGL, Storm's mature Hgi (HgiVulkan is experimental and creates its own device anyway: millComp reads Storm's
+        # pixels back either way). Linux only for now. libGL is the system's (SYSTEM_LIBRARIES). No usdview, no
+        # OpenImageIO, OpenColorIO or Embree plugin, no Vulkan.
+        '-DPXR_BUILD_IMAGING=ON',
+        '-DPXR_BUILD_USD_IMAGING=ON',
+        '-DPXR_ENABLE_GL_SUPPORT=ON',
+        '-DPXR_ENABLE_VULKAN_SUPPORT=OFF',
+        '-DPXR_BUILD_OPENIMAGEIO_PLUGIN=OFF',
+        '-DPXR_BUILD_OPENCOLORIO_PLUGIN=OFF',
+        '-DPXR_BUILD_EMBREE_PLUGIN=OFF',
+    ],
+    'dependencies:linux': ['OpenSubdiv'],
     'cmake:macos': ['-DPXR_PY_UNDEFINED_DYNAMIC_LOOKUP=ON'],
     # New versions, within the series (updates.py). millComp: usd-26.11
     'updates': [

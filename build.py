@@ -54,8 +54,8 @@ EXCLUDED = [
     "qt/doc/*",
 ]
 
-# What a Linux library of the archive may need from the system: the C and C++ runtimes, and X11, which Qt needs too
-# (Slang's libgfx links it). Qt's own libraries are not checked (they need X11, xcb, GL, as any Qt application does).
+# What a Linux library of the archive may need from the system: the C and C++ runtimes, X11, which Qt needs too
+# (Slang's libgfx links it), and OpenGL with USD's imaging. Qt's own libraries are not checked (they need X11, xcb, GL, as any Qt application does).
 SYSTEM_LIBRARIES = [
     "ld-linux*",
     "libc.so*",
@@ -67,6 +67,11 @@ SYSTEM_LIBRARIES = [
     "libstdc++.so*",
     "libgcc_s.so*",
     "libX11.so*",
+    # USD's imaging on OpenGL (millComp's Storm viewport): libGL, the driver's, and garch's X11 window system libraries.
+    "libGL.so*",
+    "libXext.so*",
+    "libSM.so*",
+    "libICE.so*",
 ]
 # macOS: what a library of the archive may need from the system, and what it targets. Qt 6.12's binaries need 14.4.
 MACOS_SYSTEM_PREFIXES = ("/usr/lib/", "/System/Library/")
