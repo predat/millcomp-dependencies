@@ -27,6 +27,9 @@ The archive contains the following libraries:
 - **nanobind** and **robin-map**
 - **fmt** and **GoogleTest**
 - **spz** (v2.1.0, static): the `.spz` codec of 3D Gaussian splats, which reads `.spz` versions 1 to 3
+- **OpenTimelineIO** (static, C++ only) and **RapidJSON** (headers): the editorial timeline, millComp's `.otio`
+  import and export
+- **ONNX Runtime** (CPU): millComp's Inference node. Its GPU build (CUDA) is not in the archive
 - **libstdc++** from GCC 14, on Linux, in `lib/compat/`: Slang's prebuilt `libslang-llvm.so` needs a newer one than
   Rocky 9's. Put `lib/compat` in your run paths (or `LD_LIBRARY_PATH`) only when your compiler's libstdc++ is older
   than GCC 14's: a process loads one libstdc++, the newest it needs
@@ -43,6 +46,7 @@ Most projects are compiled from source. A few are taken prebuilt from their offi
 - MoltenVK
 - Python, from python-build-standalone
 - libstdc++ (Linux), conda-forge's build of GCC 14's
+- ONNX Runtime, from NuGet (`Microsoft.ML.OnnxRuntime`)
 
 ## Using an archive
 
@@ -89,6 +93,8 @@ A few points need care in millComp itself:
   is LGPL, without x264 or x265: millComp encodes with ProRes, DNxHR, FFV1, SVT-AV1, or the GPU's H.264/HEVC encoders
   (NVENC, VideoToolbox, Media Foundation). FFmpeg has no CMake package: find `libavcodec/avcodec.h` and the `avcodec`,
   `avformat`, `avutil`, `swscale` libraries in the archive.
+- **ONNX Runtime** has no CMake package either: find `onnxruntime_c_api.h` under `include/onnxruntime` and the
+  `onnxruntime` library. OpenTimelineIO's is `find_package(OpenTimelineIO CONFIG)`, target `OTIO::opentimelineio`.
 - **On Linux**, the archive only expects the C and C++ runtimes from the system, plus X11 and the graphics libraries
   that any Qt application needs.
 

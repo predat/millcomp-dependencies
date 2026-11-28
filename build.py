@@ -153,7 +153,7 @@ def extract(archive, destination):
     temporary = destination.with_name(destination.name + ".extract")
     shutil.rmtree(temporary, ignore_errors=True)
     temporary.mkdir(parents=True)
-    if archive.name.endswith((".zip", ".conda")):  # a conda package is a zip
+    if archive.name.endswith((".zip", ".conda", ".nupkg")):  # a conda package and a NuGet package are zips
         with zipfile.ZipFile(archive) as data:
             data.extractall(temporary)
     else:

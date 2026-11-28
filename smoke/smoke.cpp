@@ -24,6 +24,8 @@ extern "C" {
 #include <libavcodec/avcodec.h>
 }
 #include <load-spz.h>
+#include <onnxruntime_c_api.h>
+#include <opentimelineio/timeline.h>
 
 #include <atomic>
 #include <cmath>
@@ -115,6 +117,24 @@ int main(int argc, char** argv)
     const spz::GaussianCloud spzBack = spz::loadSpz(spzBytes, spz::UnpackOptions{});
     check(spzSaved && spzBack.numPoints == 1 && spzBack.positions.size() == 3 && std::abs(spzBack.positions[1] - 2.0f) < 0.01f,
           "spz");
+
+    // A timeline through OpenTimelineIO's JSON writer and reader (RapidJSON).
+    namespace otio = opentimelineio::OPENTIMELINEIO_VERSION;
+    otio::ErrorStatus otioError;
+    const otio::SerializableObject::Retainer<otio::Timeline> timeline(new otio::Timeline("smoke"));
+    const std::string otioJson = timeline->to_json_string(&otioError);
+    const otio::SerializableObject::Retainer<otio::SerializableObject> otioBack(
+        otio::SerializableObject::from_json_string(otioJson, &otioError));
+    const auto* timelineBack = dynamic_cast<const otio::Timeline*>(otioBack.value);
+    check(!otio::is_error(otioError) && timelineBack && timelineBack->name() == "smoke", "OpenTimelineIO");
+
+    // ONNX Runtime's C API: an environment, the CPU provider's (no model: the library loads and initializes).
+    const OrtApi* ort = OrtGetApiBase()->GetApi(ORT_API_VERSION);
+    OrtEnv* ortEnv = nullptr;
+    OrtStatus* ortStatus = ort ? ort->CreateEnv(ORT_LOGGING_LEVEL_WARNING, "smoke", &ortEnv) : nullptr;
+    check(ort && !ortStatus && ortEnv, "ONNX Runtime");
+    if (ortEnv)
+        ort->ReleaseEnv(ortEnv);
 
     const auto stage = UsdStage::CreateInMemory("smoke.usda");
     const UsdPrim prim = stage->DefinePrim(SdfPath("/comp"));

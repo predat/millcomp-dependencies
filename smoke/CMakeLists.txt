@@ -18,6 +18,11 @@ find_package(nanobind CONFIG REQUIRED)
 find_package(MaterialX 1.39 REQUIRED CONFIG)
 # spz v2.1.0 calls its CMake project 1.1.0.
 find_package(spz 1.1 REQUIRED CONFIG)
+# OpenTimelineIO installs no version file: found without one, as millComp does.
+find_package(OpenTimelineIO REQUIRED CONFIG)
+# ONNX Runtime has no CMake package in its NuGet build: its header and library, as millComp finds them.
+find_path(ONNXRUNTIME_INCLUDE_DIR onnxruntime_c_api.h PATH_SUFFIXES include/onnxruntime REQUIRED)
+find_library(ONNXRUNTIME_LIBRARY onnxruntime REQUIRED)
 # FFmpeg has no CMake package: its headers and libraries, found in CMAKE_PREFIX_PATH.
 find_path(FFMPEG_INCLUDE_DIR libavcodec/avcodec.h REQUIRED)
 find_library(FFMPEG_AVCODEC avcodec REQUIRED)
@@ -42,6 +47,7 @@ target_link_libraries(
         MaterialXGenShader
         MaterialXGenSlang
         spz::spz
+        OTIO::opentimelineio
         Qt6::Widgets
         Qt6::Svg
         Qt6::ShaderTools
@@ -49,7 +55,8 @@ target_link_libraries(
         Qt6::GuiPrivate
         Qt6::ShaderToolsPrivate
 )
-target_include_directories(smoke PRIVATE ${FFMPEG_INCLUDE_DIR})
+target_include_directories(smoke PRIVATE ${FFMPEG_INCLUDE_DIR} ${ONNXRUNTIME_INCLUDE_DIR})
+target_link_libraries(smoke PRIVATE ${ONNXRUNTIME_LIBRARY})
 target_link_libraries(smoke PRIVATE ${FFMPEG_AVCODEC} ${FFMPEG_AVUTIL})
 # Qt's `emit` macro breaks TBB's tbb::profiling event::emit().
 target_compile_definitions(smoke PRIVATE QT_NO_EMIT)
