@@ -23,6 +23,14 @@
             '_get_install_dir("lib/usd" pluginInstallPrefix)',
         ],
         ['cmake/macros/Public.cmake', 'DESTINATION plugin/usd', 'DESTINATION lib/usd'],
+        # No usdBakeMtlx (baking MaterialX textures): USD builds it wherever it has MaterialX and OpenGL, and it needs
+        # MaterialXRenderGlsl, a render platform module (OpenGL, X11's Xt) the archive's MaterialX leaves out. Storm
+        # needs MaterialXRender only (hdSt), which is there.
+        [
+            'pxr/usdImaging/bin/CMakeLists.txt',
+            'add_subdirectory(usdBakeMtlx)',
+            'message(STATUS "Skipping usdBakeMtlx: no MaterialXRenderGlsl")',
+        ],
     ],
     'cmake': [
         '-DPXR_BUILD_IMAGING=OFF',
