@@ -1,7 +1,7 @@
 {
-    'version': '1.39.5',
+    'version': '1.39.6',
     'url': 'https://materialx.org',
-    'downloads': ['https://github.com/AcademySoftwareFoundation/MaterialX/archive/refs/tags/v1.39.5.tar.gz'],
+    'downloads': ['https://github.com/AcademySoftwareFoundation/MaterialX/archive/refs/tags/v1.39.6.tar.gz'],
     'license': ['LICENSE'],
     # The core, the format and the shader generators (GLSL, MSL, OSL, MDL, Slang), shared, its data libraries in
     # libraries/. No render platform modules (they need OpenGL, Metal), no Python, viewer or graph editor.
