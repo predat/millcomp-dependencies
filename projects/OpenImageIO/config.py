@@ -1,7 +1,7 @@
 {
-    'version': '3.2.2.0',
+    'version': '3.2.3.0',
     'url': 'https://openimageio.org',
-    'downloads': ['https://github.com/AcademySoftwareFoundation/OpenImageIO/archive/refs/tags/v3.2.2.0.tar.gz'],
+    'downloads': ['https://github.com/AcademySoftwareFoundation/OpenImageIO/archive/refs/tags/v3.2.3.0.tar.gz'],
     'license': ['LICENSE.md'],
     'dependencies': [
         'OpenEXR',
