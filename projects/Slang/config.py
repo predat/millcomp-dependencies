@@ -1,14 +1,14 @@
 {
-    'version': '2026.24',
+    'version': '2026.24.2',
     'url': 'https://shader-slang.org',
     'downloads:linux': [
-        'https://github.com/shader-slang/slang/releases/download/v2026.24/slang-2026.24-linux-x86_64.tar.gz'
+        'https://github.com/shader-slang/slang/releases/download/v2026.24.2/slang-2026.24.2-linux-x86_64.tar.gz'
     ],
     'downloads:windows': [
-        'https://github.com/shader-slang/slang/releases/download/v2026.24/slang-2026.24-windows-x86_64.zip'
+        'https://github.com/shader-slang/slang/releases/download/v2026.24.2/slang-2026.24.2-windows-x86_64.zip'
     ],
     'downloads:macos': [
-        'https://github.com/shader-slang/slang/releases/download/v2026.24/slang-2026.24-macos-aarch64.tar.gz'
+        'https://github.com/shader-slang/slang/releases/download/v2026.24.2/slang-2026.24.2-macos-aarch64.tar.gz'
     ],
     # install.py copies it into the prefix, licences in licenses/Slang (not extracted there: see install.py).
     'dependencies': ['Python'],
